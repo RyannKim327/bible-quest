@@ -1,4 +1,4 @@
-package api
+package test
 
 import (
 	"encoding/json"
@@ -7,19 +7,50 @@ import (
 	"testing"
 
 	constellation "constellation/lib"
+	"constellation/src/api"
 	bible_lib "constellation/src/lib"
 )
 
+func TestCharacterRosterHasAtLeastTwentyGuides(t *testing.T) {
+	if len(bible_lib.Characters) < 20 {
+		t.Fatalf("character roster has %d guides, want at least 20", len(bible_lib.Characters))
+	}
+
+	seen := make(map[string]bool, len(bible_lib.Characters))
+	for _, character := range bible_lib.Characters {
+		if seen[character.Key] {
+			t.Errorf("duplicate character key %q", character.Key)
+		}
+		seen[character.Key] = true
+
+		inPool := false
+		for _, pool := range bible_lib.CharacterPools {
+			for _, pooled := range pool {
+				if pooled.Key == character.Key {
+					inPool = true
+					break
+				}
+			}
+			if inPool {
+				break
+			}
+		}
+		if !inPool {
+			t.Errorf("character %q is not in any difficulty pool", character.Key)
+		}
+	}
+}
+
 func TestNextCharacterUsesDifficultyPools(t *testing.T) {
-	for _, level := range difficulties {
-		pool := bible_lib.CharacterPools[bible_lib.Difficulty(level)]
+	for _, level := range api.Difficulties {
+		pool := bible_lib.CharacterPools[level]
 		if len(pool) == 0 {
 			t.Fatalf("difficulty %s has no characters", level)
 		}
 
 		seen := make(map[string]bool)
 		for i := 0; i < 12; i++ {
-			character := nextCharacter(level)
+			character := api.NextCharacter(level)
 			found := false
 			for _, expected := range pool {
 				if character.Key == expected.Key && character.Name == expected.Name && character.Role == expected.Role && character.Verse == expected.Verse {
@@ -40,9 +71,9 @@ func TestNextCharacterUsesDifficultyPools(t *testing.T) {
 }
 
 func TestNextCharacterAvoidsImmediateRepeat(t *testing.T) {
-	for _, level := range difficulties {
-		first := nextCharacter(level)
-		second := nextCharacter(level)
+	for _, level := range api.Difficulties {
+		first := api.NextCharacter(level)
+		second := api.NextCharacter(level)
 		if first.Key == second.Key {
 			t.Errorf("difficulty %s repeated %s back-to-back", level, first.Key)
 		}
@@ -52,14 +83,14 @@ func TestNextCharacterAvoidsImmediateRepeat(t *testing.T) {
 func TestGuessTheMistakeRoundHasCharacter(t *testing.T) {
 	request := httptest.NewRequest(http.MethodGet, "/api/guess-the-mistake?difficulty=hard", nil)
 	recorder := httptest.NewRecorder()
-	guessTheMistakePassage((*constellation.Request)(request), recorder)
+	api.GuessTheMistakePassageHandler((*constellation.Request)(request), recorder)
 
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("GET status = %d, want 200", recorder.Code)
 	}
 
 	var round struct {
-		Character characterNote `json:"character"`
+		Character api.CharacterNote `json:"character"`
 	}
 	if err := json.Unmarshal(recorder.Body.Bytes(), &round); err != nil {
 		t.Fatalf("decode round: %v", err)

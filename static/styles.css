@@ -18,6 +18,7 @@
   --red: #c0563f;
   --green: #4f8a72;
   --blue: #5b86b8;
+  --purple: #8e5aa0;
   --pixel-font: "Press Start 2P", monospace;
   --body-font: "DM Sans", system-ui, sans-serif;
 }
@@ -532,6 +533,10 @@ a {
   --tone: var(--blue);
 }
 
+.tone-purple {
+  --tone: var(--purple);
+}
+
 .quest-top {
   display: flex;
   align-items: center;
@@ -893,6 +898,15 @@ a {
   border-left-color: var(--red);
 }
 
+.explanation {
+  margin-top: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  background: #f5eef8;
+  border-left: 6px solid var(--purple);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
 .next-round {
   margin-top: 1.5rem;
 }
@@ -1030,7 +1044,7 @@ a {
 
 .game-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
 }
 
@@ -1114,6 +1128,19 @@ a {
   font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.5;
+}
+
+.cap-passage {
+  display: block;
+  min-height: 140px;
+  margin: 2rem 0 1.5rem;
+  padding: 1.5rem;
+  background: #fffdf6;
+  border: 3px dashed var(--line);
+  color: var(--ink);
+  font-family: var(--body-font);
+  font-size: 1.15rem;
+  line-height: 1.7;
 }
 
 .quiz-choices {

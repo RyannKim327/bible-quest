@@ -1,6 +1,8 @@
 package web_components
 
 import (
+	"fmt"
+
 	constellation "constellation/lib"
 	"constellation/lib/elements"
 )
@@ -74,7 +76,7 @@ func Hero() string {
 							Children: []any{
 								stat("120+", "Questions"),
 								stat("08", "Biblical worlds"),
-								stat("16", "Pixel friends"),
+								stat(fmt.Sprintf("%02d", len(pixelCharacters)), "Pixel friends"),
 							},
 						}),
 					},

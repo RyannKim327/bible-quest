@@ -1,11 +1,12 @@
 # Bible Quest
 
 Bible Quest is a small Go web app for a pixel-style Bible adventure site.
-It includes a landing page and three games with difficulty levels:
+It includes a landing page and four games with difficulty levels:
 
 - **Bible Quiz** — answer a multiple-choice question.
 - **One Word** — identify the Bible character or book behind a single word.
 - **Guess the Mistake** — find the changed words in a Bible passage.
+- **Cap or Scripture** — match a passage to its Bible reference, or flag it as a non-biblical cap.
 
 It is built on [Constellation](https://github.com/RyannKim327/constellation), a Go framework for web applications.
 The framework code is included under `lib/`, and the app has no third-party Go module dependencies.
@@ -14,7 +15,7 @@ Tailwind CSS is loaded from a CDN at runtime by the page template.
 
 ## Features
 
-- Server-rendered landing page with links to all three games
+- Server-rendered landing page with links to all four games
 - Three difficulty levels shared by every game: easy, medium, and hard
 - A randomized Bible character guide in every game whose side notes point back to the verse
 - Bible Quiz with four randomly ordered choices, answer review, and the Bible reference after each question
@@ -23,6 +24,7 @@ Tailwind CSS is loaded from a CDN at runtime by the page template.
   - Easy — NIV
   - Medium — NLT
   - Hard — KJV
+- Scripture text sourced from BibleGateway: [NIV](https://www.biblegateway.com/passage/?search=John+3%3A16%3BGenesis+1%3A1%3BPsalm+23%3A1%3BProverbs+3%3A5%3BLuke+6%3A31%3BPhilippians+4%3A13%3BRomans+8%3A28%3BJoshua+1%3A8%3B1+John+4%3A8&version=NIV), [NLT](https://www.biblegateway.com/passage/?search=John+3%3A16%3BGenesis+1%3A1%3BPsalm+23%3A1%3BProverbs+3%3A5%3BLuke+6%3A31%3BPhilippians+4%3A13%3BRomans+8%3A28%3BJoshua+1%3A8%3B1+John+4%3A8&version=NLT), [KJV](https://www.biblegateway.com/passage/?search=John+3%3A16%3BGenesis+1%3A1%3BPsalm+23%3A1%3BProverbs+3%3A5%3BLuke+6%3A31%3BPhilippians+4%3A13%3BRomans+8%3A28%3BJoshua+1%3A8%3B1+John+1%3A1%3B1+John+4%3A8%3BJohn+11%3A35%3B1+Corinthians+13%3A4%3BProverbs+27%3A17%3BPsalm+119%3A105&version=KJV)
 - Shuffled decks that avoid repeating a round back-to-back
 - Multi-word mistake detection and phrase corrections
 - Immediate feedback and scoring in the browser
@@ -84,12 +86,15 @@ go vet ./...
 | `GET` | `/quiz` | Bible Quiz page |
 | `GET` | `/one-word` | One Word page |
 | `GET` | `/guess-the-mistake` | Guess the Mistake page |
+| `GET` | `/cap-or-scripture` | Cap or Scripture page |
 | `GET` | `/api/quiz?difficulty=easy` | Get a quiz question |
 | `POST` | `/api/quiz` | Check a quiz answer |
 | `GET` | `/api/one-word?difficulty=easy` | Get a One Word clue |
 | `POST` | `/api/one-word` | Check a One Word answer |
 | `GET` | `/api/guess-the-mistake?difficulty=easy` | Get a passage round |
 | `POST` | `/api/guess-the-mistake` | Check a submitted answer |
+| `GET` | `/api/cap-or-scripture?difficulty=easy` | Get a Cap or Scripture round |
+| `POST` | `/api/cap-or-scripture` | Check a Cap or Scripture answer |
 
 Every GET endpoint accepts `difficulty` values `easy`, `medium`, or `hard` and returns an opaque round `id`. POST endpoints use that ID so the difficulty cannot be forged by the client.
 
@@ -117,6 +122,17 @@ One Word POST body:
 
 Answers are case-insensitive. The response reports correctness, the expected answer, its kind, and the Bible reference.
 
+Cap or Scripture POST body:
+
+```json
+{
+  "id": "easy/easy-john-3-16",
+  "answer": "John 3:16"
+}
+```
+
+`answer` is one of the displayed choices. Choose `Non-scripture` when the passage is a cap. The response reports whether the answer was correct, the expected choice, and the true reference for Scripture rounds. Cap rounds also include an `explanation` telling why the passage is not Scripture.
+
 Guess the Mistake POST body:
 
 ```json
@@ -135,13 +151,16 @@ main.go                     Registers routes and embeds static assets
 lib/                        Constellation web framework and dev hot-reload server
 src/api/                    Game APIs, round building, difficulty helpers, and decks
 src/lib/passage.go          Passage texts, translations, and deliberate mistakes
-src/lib/characters.go       Bible character guide pools by difficulty
+src/lib/characters.go       20-character Bible guide roster and difficulty pools
 src/lib/quiz.go             Quiz questions and choices
 src/lib/one_word.go         One Word clues and answers
+src/lib/cap_or_scripture.go Scripture and cap passages with answer choices
 src/web/                    Page endpoints
 src/web/components/         Server-rendered UI components and browser game scripts
 src/web/components/character.go  Shared character guide markup and sprite templates
-static/                     Embedded CSS and logo
+src/web/components/cap_or_scripture.go  Cap or Scripture page and browser script
+src/test/                   External tests for games and guides
+static/                     Embedded CSS, logo, and favicon
 ```
 
 ## License

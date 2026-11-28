@@ -1,4 +1,4 @@
-package api
+package test
 
 import (
 	"encoding/json"
@@ -8,16 +8,17 @@ import (
 	"testing"
 
 	constellation "constellation/lib"
+	"constellation/src/api"
 	bible_lib "constellation/src/lib"
 )
 
 func TestOneWordData(t *testing.T) {
-	counts := make(map[difficulty]int)
+	counts := make(map[api.Difficulty]int)
 	seen := make(map[string]bool)
 
 	for _, clue := range bible_lib.OneWordClues {
 		counts[clue.Difficulty]++
-		if _, ok := parseDifficulty(string(clue.Difficulty)); !ok {
+		if _, ok := api.ParseDifficulty(string(clue.Difficulty)); !ok {
 			t.Errorf("%s: unknown difficulty %q", clue.ID, clue.Difficulty)
 		}
 		if len(strings.Fields(clue.Word)) != 1 {
@@ -30,14 +31,14 @@ func TestOneWordData(t *testing.T) {
 			t.Errorf("%s: missing answer or reference", clue.ID)
 		}
 
-		key := roundKey(clue.Difficulty, clue.ID)
+		key := api.RoundKey(clue.Difficulty, clue.ID)
 		if seen[key] {
 			t.Errorf("%s: duplicate clue key %q", clue.ID, key)
 		}
 		seen[key] = true
 	}
 
-	for _, level := range difficulties {
+	for _, level := range api.Difficulties {
 		if counts[level] == 0 {
 			t.Errorf("difficulty %s has no clues", level)
 		}
@@ -51,7 +52,7 @@ func TestNormalizeAnswer(t *testing.T) {
 		"  Noah  ":             "noah",
 	}
 	for input, want := range cases {
-		if got := normalizeAnswer(input); got != want {
+		if got := api.NormalizeAnswer(input); got != want {
 			t.Errorf("normalizeAnswer(%q) = %q, want %q", input, got, want)
 		}
 	}
@@ -60,17 +61,17 @@ func TestNormalizeAnswer(t *testing.T) {
 func TestOneWordRoundAndCheck(t *testing.T) {
 	request := httptest.NewRequest(http.MethodGet, "/api/one-word?difficulty=medium", nil)
 	recorder := httptest.NewRecorder()
-	oneWordRoundHandler((*constellation.Request)(request), recorder)
+	api.OneWordRoundHandler((*constellation.Request)(request), recorder)
 
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("GET status = %d, want 200", recorder.Code)
 	}
 
 	var round struct {
-		ID        string        `json:"id"`
-		Word      string        `json:"word"`
-		Kind      string        `json:"kind"`
-		Character characterNote `json:"character"`
+		ID        string            `json:"id"`
+		Word      string            `json:"word"`
+		Kind      string            `json:"kind"`
+		Character api.CharacterNote `json:"character"`
 	}
 	if err := json.Unmarshal(recorder.Body.Bytes(), &round); err != nil {
 		t.Fatalf("decode round: %v", err)
@@ -90,7 +91,7 @@ func TestOneWordRoundAndCheck(t *testing.T) {
 		t.Errorf("GET response leaked the answer: %s", recorder.Body.String())
 	}
 
-	stored, ok := oneWordByID[round.ID]
+	stored, ok := api.OneWordRoundByID(round.ID)
 	if !ok {
 		t.Fatalf("round %q is not indexed", round.ID)
 	}
@@ -113,7 +114,7 @@ func checkOneWordAnswer(t *testing.T, id, answer string, wantCorrect bool) map[s
 
 	request := httptest.NewRequest(http.MethodPost, "/api/one-word", strings.NewReader(string(body)))
 	recorder := httptest.NewRecorder()
-	oneWordCheckHandler((*constellation.Request)(request), recorder)
+	api.OneWordCheckHandler((*constellation.Request)(request), recorder)
 
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("POST status = %d, want 200: %s", recorder.Code, recorder.Body.String())
@@ -130,28 +131,28 @@ func checkOneWordAnswer(t *testing.T, id, answer string, wantCorrect bool) map[s
 }
 
 func TestOneWordAcceptsAlias(t *testing.T) {
-	id := roundKey(difficultyHard, "camel-john")
+	id := api.RoundKey(api.DifficultyHard, "camel-john")
 	checkOneWordAnswer(t, id, "John", true)
 }
 
 func TestOneWordRejectsInvalidInput(t *testing.T) {
 	request := httptest.NewRequest(http.MethodGet, "/api/one-word?difficulty=impossible", nil)
 	recorder := httptest.NewRecorder()
-	oneWordRoundHandler((*constellation.Request)(request), recorder)
+	api.OneWordRoundHandler((*constellation.Request)(request), recorder)
 	if recorder.Code != http.StatusBadRequest {
 		t.Errorf("invalid difficulty status = %d, want 400", recorder.Code)
 	}
 
 	request = httptest.NewRequest(http.MethodPost, "/api/one-word", strings.NewReader(`{"id":"easy/ark-noah","answer":"   "}`))
 	recorder = httptest.NewRecorder()
-	oneWordCheckHandler((*constellation.Request)(request), recorder)
+	api.OneWordCheckHandler((*constellation.Request)(request), recorder)
 	if recorder.Code != http.StatusBadRequest {
 		t.Errorf("blank answer status = %d, want 400", recorder.Code)
 	}
 
 	request = httptest.NewRequest(http.MethodPost, "/api/one-word", strings.NewReader(`{"id":"missing/clue","answer":"Noah"}`))
 	recorder = httptest.NewRecorder()
-	oneWordCheckHandler((*constellation.Request)(request), recorder)
+	api.OneWordCheckHandler((*constellation.Request)(request), recorder)
 	if recorder.Code != http.StatusNotFound {
 		t.Errorf("unknown clue status = %d, want 404", recorder.Code)
 	}

@@ -169,8 +169,12 @@ func buildRound(item bible_lib.Passage, level difficulty) gameRound {
 }
 
 func buildRounds(level difficulty) []gameRound {
-	rounds := make([]gameRound, 0, len(bible_lib.Passages))
-	for _, item := range bible_lib.Passages {
+	return buildRoundsFrom(bible_lib.Passages, level)
+}
+
+func buildRoundsFrom(passages []bible_lib.Passage, level difficulty) []gameRound {
+	rounds := make([]gameRound, 0, len(passages))
+	for _, item := range passages {
 		rounds = append(rounds, buildRound(item, level))
 	}
 	return rounds

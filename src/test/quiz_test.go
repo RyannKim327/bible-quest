@@ -1,4 +1,4 @@
-package api
+package test
 
 import (
 	"encoding/json"
@@ -9,16 +9,17 @@ import (
 	"testing"
 
 	constellation "constellation/lib"
+	"constellation/src/api"
 	bible_lib "constellation/src/lib"
 )
 
 func TestQuizData(t *testing.T) {
-	counts := make(map[difficulty]int)
+	counts := make(map[api.Difficulty]int)
 	seen := make(map[string]bool)
 
 	for _, question := range bible_lib.QuizQuestions {
 		counts[question.Difficulty]++
-		if _, ok := parseDifficulty(string(question.Difficulty)); !ok {
+		if _, ok := api.ParseDifficulty(string(question.Difficulty)); !ok {
 			t.Errorf("%s: unknown difficulty %q", question.ID, question.Difficulty)
 		}
 		if len(question.Choices) < 2 {
@@ -31,14 +32,14 @@ func TestQuizData(t *testing.T) {
 			t.Errorf("%s: missing prompt or reference", question.ID)
 		}
 
-		key := roundKey(question.Difficulty, question.ID)
+		key := api.RoundKey(question.Difficulty, question.ID)
 		if seen[key] {
 			t.Errorf("%s: duplicate question key %q", question.ID, key)
 		}
 		seen[key] = true
 	}
 
-	for _, level := range difficulties {
+	for _, level := range api.Difficulties {
 		if counts[level] == 0 {
 			t.Errorf("difficulty %s has no questions", level)
 		}
@@ -46,10 +47,10 @@ func TestQuizData(t *testing.T) {
 }
 
 type quizRoundResponse struct {
-	ID        string        `json:"id"`
-	Question  string        `json:"question"`
-	Choices   []string      `json:"choices"`
-	Character characterNote `json:"character"`
+	ID        string            `json:"id"`
+	Question  string            `json:"question"`
+	Choices   []string          `json:"choices"`
+	Character api.CharacterNote `json:"character"`
 }
 
 func fetchQuizRound(t *testing.T) (quizRoundResponse, string) {
@@ -57,7 +58,7 @@ func fetchQuizRound(t *testing.T) (quizRoundResponse, string) {
 
 	request := httptest.NewRequest(http.MethodGet, "/api/quiz?difficulty=easy", nil)
 	recorder := httptest.NewRecorder()
-	quizRoundHandler((*constellation.Request)(request), recorder)
+	api.QuizRoundHandler((*constellation.Request)(request), recorder)
 
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("GET status = %d, want 200", recorder.Code)
@@ -87,7 +88,7 @@ func fetchQuizRound(t *testing.T) (quizRoundResponse, string) {
 
 func TestQuizRoundAndCheck(t *testing.T) {
 	round, _ := fetchQuizRound(t)
-	stored, ok := quizByID[round.ID]
+	stored, ok := api.QuizRoundByID(round.ID)
 	if !ok {
 		t.Fatalf("round %q is not indexed", round.ID)
 	}
@@ -127,7 +128,7 @@ func checkQuizAnswer(t *testing.T, id, answer string, wantCorrect bool) {
 
 	request := httptest.NewRequest(http.MethodPost, "/api/quiz", strings.NewReader(string(body)))
 	recorder := httptest.NewRecorder()
-	quizCheckHandler((*constellation.Request)(request), recorder)
+	api.QuizCheckHandler((*constellation.Request)(request), recorder)
 
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("POST status = %d, want 200: %s", recorder.Code, recorder.Body.String())
@@ -154,7 +155,7 @@ func TestQuizChoicesAreShuffled(t *testing.T) {
 
 	for i := 0; i < 40 && !shuffled; i++ {
 		round, _ := fetchQuizRound(t)
-		stored, ok := quizByID[round.ID]
+		stored, ok := api.QuizRoundByID(round.ID)
 		if !ok {
 			t.Fatalf("round %q is not indexed", round.ID)
 		}
@@ -169,32 +170,32 @@ func TestQuizChoicesAreShuffled(t *testing.T) {
 func TestQuizRejectsInvalidInput(t *testing.T) {
 	request := httptest.NewRequest(http.MethodGet, "/api/quiz?difficulty=impossible", nil)
 	recorder := httptest.NewRecorder()
-	quizRoundHandler((*constellation.Request)(request), recorder)
+	api.QuizRoundHandler((*constellation.Request)(request), recorder)
 	if recorder.Code != http.StatusBadRequest {
 		t.Errorf("invalid difficulty status = %d, want 400", recorder.Code)
 	}
 
 	request = httptest.NewRequest(http.MethodPost, "/api/quiz", strings.NewReader(`{"id":"easy/ark-builder"}`))
 	recorder = httptest.NewRecorder()
-	quizCheckHandler((*constellation.Request)(request), recorder)
+	api.QuizCheckHandler((*constellation.Request)(request), recorder)
 	if recorder.Code != http.StatusBadRequest {
 		t.Errorf("missing answer status = %d, want 400", recorder.Code)
 	}
 
 	request = httptest.NewRequest(http.MethodPost, "/api/quiz", strings.NewReader(`{"id":"missing/question","answer":"Noah"}`))
 	recorder = httptest.NewRecorder()
-	quizCheckHandler((*constellation.Request)(request), recorder)
+	api.QuizCheckHandler((*constellation.Request)(request), recorder)
 	if recorder.Code != http.StatusNotFound {
 		t.Errorf("unknown question status = %d, want 404", recorder.Code)
 	}
 }
 
 func TestQuizDeckAvoidsImmediateRepeat(t *testing.T) {
-	deck := newShuffledDeck([]string{"a", "b", "c"})
+	deck := api.NewShuffledDeck([]string{"a", "b", "c"})
 	previous := ""
 
 	for i := 0; i < 24; i++ {
-		current, ok := deck.next()
+		current, ok := deck.Next()
 		if !ok {
 			t.Fatal("deck returned no item")
 		}

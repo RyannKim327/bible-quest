@@ -256,9 +256,9 @@ const guessScript = `(function () {
 func guessDifficultyButtons() []any {
 	options := []any{}
 	for _, option := range []struct{ key, label, detail string }{
-		{string(bible_lib.Easy), "Easy", bible_lib.Versions[bible_lib.Easy] + " · Obvious swaps and misspellings."},
-		{string(bible_lib.Medium), "Medium", bible_lib.Versions[bible_lib.Medium] + " · Real words that still don't belong."},
-		{string(bible_lib.Hard), "Hard", bible_lib.Versions[bible_lib.Hard] + " · Tiny changes that are easy to miss."},
+		{string(bible_lib.Easy), "Easy", "Source: " + bible_lib.Versions[bible_lib.Easy]},
+		{string(bible_lib.Medium), "Medium", "Source: " + bible_lib.Versions[bible_lib.Medium]},
+		{string(bible_lib.Hard), "Hard", "Source: " + bible_lib.Versions[bible_lib.Hard]},
 	} {
 		options = append(options, elements.Button(constellation.WebComponent{
 			Class: "difficulty-option",
@@ -307,7 +307,7 @@ func GuessTheMistake() string {
 								elements.H2(constellation.WebComponent{Class: "difficulty-heading", Text: "Choose your difficulty"}),
 								elements.P(constellation.WebComponent{
 									Class: "difficulty-lead",
-									Text:  "The swap gets harder to spot as you level up. Pick a level to enter the quest.",
+									Text:  "Each level uses a different Bible source version. Pick the source you want to search.",
 								}),
 								elements.Div(constellation.WebComponent{
 									Class:    "difficulty-options",

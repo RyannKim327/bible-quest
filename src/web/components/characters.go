@@ -44,7 +44,7 @@ func Characters() string {
 					elements.H2(constellation.WebComponent{Class: "section-title", Text: "Meet your companions"}),
 					elements.P(constellation.WebComponent{
 						Class: "section-lead",
-						Text:  "Eight friends from the Word join you on the journey. Each one brings a story worth remembering.",
+						Text:  fmt.Sprintf("%d friends from the Word join you on the journey. Each one brings a story worth remembering.", len(pixelCharacters)),
 					}),
 				},
 			}),

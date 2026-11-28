@@ -40,6 +40,18 @@ var pixelCharacters = []struct {
 	{"paul", pixelCharacter{"Paul", "The missionary", "Philippians 4:13", spriteStyle{hair: "#3f3a34", robe: "#d9c7a3", shade: "#b8a37d", trim: "#4a6fa5", beard: true, scroll: true}}},
 	{"mary", pixelCharacter{"Mary", "The mother", "Luke 1:46", spriteStyle{hair: "#8a5a2b", robe: "#6f9bd1", shade: "#4f79aa", trim: "#fffaf0", veil: true}}},
 	{"daniel", pixelCharacter{"Daniel", "The faithful one", "Daniel 6:23", spriteStyle{hair: "#2f2a26", robe: "#c98b5a", shade: "#a86e42", trim: "#e0b23c"}}},
+	{"esther", pixelCharacter{"Esther", "The brave queen", "Esther 4:14", spriteStyle{hair: "#4a2f22", robe: "#8e5aa0", shade: "#6f417f", trim: "#e0b23c", longHair: true, crown: true}}},
+	{"ruth", pixelCharacter{"Ruth", "The loyal gleaner", "Ruth 1:16", spriteStyle{hair: "#7a4a25", robe: "#d9c7a3", shade: "#b8a37d", trim: "#6f9bd1", longHair: true, veil: true}}},
+	{"john-baptist", pixelCharacter{"John the Baptist", "The voice in the wilderness", "Mark 1:6", spriteStyle{hair: "#6b4429", robe: "#9a6b3f", shade: "#775031", trim: "#e0b23c", longHair: true, beard: true, staff: true}}},
+	{"matthew", pixelCharacter{"Matthew", "The gospel writer", "Matthew 9:9", spriteStyle{hair: "#3f3a34", robe: "#b86a5a", shade: "#8f4e42", trim: "#e0b23c", beard: true, scroll: true}}},
+	{"solomon", pixelCharacter{"Solomon", "The wise king", "1 Kings 3:12", spriteStyle{hair: "#2f2a26", robe: "#5b86b8", shade: "#3f6697", trim: "#e0b23c", beard: true, crown: true}}},
+	{"noah", pixelCharacter{"Noah", "The ark builder", "Genesis 6:22", spriteStyle{hair: "#e8e2d5", robe: "#5b8a72", shade: "#3f6650", trim: "#9a6b3f", beard: true, staff: true}}},
+	{"joseph", pixelCharacter{"Joseph", "The faithful dreamer", "Genesis 45:5", spriteStyle{hair: "#2f2a26", robe: "#b06fa5", shade: "#88527f", trim: "#e0b23c"}}},
+	{"jonah", pixelCharacter{"Jonah", "The reluctant prophet", "Jonah 2:9", spriteStyle{hair: "#4a3423", robe: "#4f8a72", shade: "#376754", trim: "#fffaf0", beard: true}}},
+	{"elijah", pixelCharacter{"Elijah", "The fiery prophet", "1 Kings 18:37", spriteStyle{hair: "#e8e2d5", robe: "#a5533f", shade: "#803d2f", trim: "#e0b23c", longHair: true, beard: true, staff: true}}},
+	{"deborah", pixelCharacter{"Deborah", "The judge and prophetess", "Judges 4:4", spriteStyle{hair: "#4a2f22", robe: "#c98b5a", shade: "#a86e42", trim: "#6f9bd1", longHair: true, staff: true}}},
+	{"samuel", pixelCharacter{"Samuel", "The listening prophet", "1 Samuel 3:10", spriteStyle{hair: "#8a5a2b", robe: "#e7c98a", shade: "#c9a45f", trim: "#4f8a72", longHair: true, beard: true, scroll: true}}},
+	{"mary-magdalene", pixelCharacter{"Mary Magdalene", "The first witness", "John 20:18", spriteStyle{hair: "#8a3b2f", robe: "#7a5a97", shade: "#5c4075", trim: "#e0b23c", longHair: true, halo: true}}},
 }
 
 var basePalette = map[rune]string{

@@ -1,20 +1,12 @@
-package api
+package test
 
 import (
 	"slices"
 	"testing"
 
+	"constellation/src/api"
 	bible_lib "constellation/src/lib"
 )
-
-func setTestPassages(t *testing.T, passages []bible_lib.Passage) {
-	t.Helper()
-	original := bible_lib.Passages
-	bible_lib.Passages = passages
-	t.Cleanup(func() {
-		bible_lib.Passages = original
-	})
-}
 
 func TestPassageTextsArePresent(t *testing.T) {
 	wantVersions := map[bible_lib.Difficulty]string{
@@ -43,7 +35,7 @@ func TestPassageTextsArePresent(t *testing.T) {
 }
 
 func TestBuildRoundsPhraseMistakes(t *testing.T) {
-	setTestPassages(t, []bible_lib.Passage{
+	passages := []bible_lib.Passage{
 		{
 			ID:        "phrase-test",
 			Reference: "Phrase Test",
@@ -58,41 +50,41 @@ func TestBuildRoundsPhraseMistakes(t *testing.T) {
 				bible_lib.Hard:   {"lean not": "lean"},
 			},
 		},
-	})
+	}
 
 	tests := []struct {
-		level   difficulty
+		level   api.Difficulty
 		version string
 		words   []string
 		answers []int
-		fixes   []wordFix
+		fixes   []api.WordFix
 	}{
 		{
-			level:   difficultyEasy,
+			level:   api.DifficultyEasy,
 			version: "NIV",
 			words:   []string{"lean", "unto", "your", "own", "understanding;"},
 			answers: []int{1},
-			fixes:   []wordFix{{Given: "unto", Correction: "not on"}},
+			fixes:   []api.WordFix{{Given: "unto", Correction: "not on"}},
 		},
 		{
-			level:   difficultyMedium,
+			level:   api.DifficultyMedium,
 			version: "NLT",
 			words:   []string{"lean", "not", "on", "your", "own;"},
 			answers: []int{4},
-			fixes:   []wordFix{{Given: "own", Correction: "own heart"}},
+			fixes:   []api.WordFix{{Given: "own", Correction: "own heart"}},
 		},
 		{
-			level:   difficultyHard,
+			level:   api.DifficultyHard,
 			version: "KJV",
 			words:   []string{"lean", "upon", "your", "own", "understanding;"},
 			answers: []int{0},
-			fixes:   []wordFix{{Given: "lean", Correction: "lean not"}},
+			fixes:   []api.WordFix{{Given: "lean", Correction: "lean not"}},
 		},
 	}
 
 	for _, test := range tests {
 		t.Run(string(test.level), func(t *testing.T) {
-			rounds := buildRounds(test.level)
+			rounds := api.BuildRounds(passages, test.level)
 			if len(rounds) != 1 {
 				t.Fatalf("got %d rounds, want 1", len(rounds))
 			}
@@ -115,7 +107,7 @@ func TestBuildRoundsPhraseMistakes(t *testing.T) {
 }
 
 func TestBuildRoundsShiftsLaterAnswers(t *testing.T) {
-	setTestPassages(t, []bible_lib.Passage{
+	passages := []bible_lib.Passage{
 		{
 			ID:        "shift-test",
 			Reference: "Shift Test",
@@ -129,9 +121,9 @@ func TestBuildRoundsShiftsLaterAnswers(t *testing.T) {
 				},
 			},
 		},
-	})
+	}
 
-	rounds := buildRounds(difficultyEasy)
+	rounds := api.BuildRounds(passages, api.DifficultyEasy)
 	if len(rounds) != 1 {
 		t.Fatalf("got %d rounds, want 1", len(rounds))
 	}
@@ -151,7 +143,7 @@ func TestBuildRoundsShiftsLaterAnswers(t *testing.T) {
 		t.Errorf("answers = %v, want %v", round.Answers, wantAnswers)
 	}
 
-	wantFixes := []wordFix{
+	wantFixes := []api.WordFix{
 		{Given: "unto", Correction: "not to"},
 		{Given: "hate", Correction: "love"},
 	}
@@ -161,7 +153,7 @@ func TestBuildRoundsShiftsLaterAnswers(t *testing.T) {
 }
 
 func TestBuildRoundsPhraseWithMultipleWrongWords(t *testing.T) {
-	setTestPassages(t, []bible_lib.Passage{
+	passages := []bible_lib.Passage{
 		{
 			ID:        "long-wrong-test",
 			Reference: "Long Wrong Test",
@@ -172,9 +164,9 @@ func TestBuildRoundsPhraseWithMultipleWrongWords(t *testing.T) {
 				bible_lib.Hard: {"not on": "not unto"},
 			},
 		},
-	})
+	}
 
-	rounds := buildRounds(difficultyHard)
+	rounds := api.BuildRounds(passages, api.DifficultyHard)
 	if len(rounds) != 1 {
 		t.Fatalf("got %d rounds, want 1", len(rounds))
 	}
@@ -194,7 +186,7 @@ func TestBuildRoundsPhraseWithMultipleWrongWords(t *testing.T) {
 		t.Errorf("answers = %v, want %v", round.Answers, wantAnswers)
 	}
 
-	wantFixes := []wordFix{{Given: "not unto", Correction: "not on"}}
+	wantFixes := []api.WordFix{{Given: "not unto", Correction: "not on"}}
 	if !slices.Equal(round.Fixes, wantFixes) {
 		t.Errorf("fixes = %v, want %v", round.Fixes, wantFixes)
 	}
@@ -212,7 +204,7 @@ func TestBuildRoundUsesDifficultyText(t *testing.T) {
 		},
 	}
 
-	round := buildRound(passage, difficultyHard)
+	round := api.BuildRound(passage, api.DifficultyHard)
 	wantWords := []string{
 		"Trust", "in", "the", "Lord", "with", "all", "your", "heart",
 		"and", "lean", "unto", "your", "own", "understanding;",
@@ -226,7 +218,7 @@ func TestBuildRoundUsesDifficultyText(t *testing.T) {
 		t.Errorf("answers = %v, want %v", round.Answers, wantAnswers)
 	}
 
-	wantFixes := []wordFix{{Given: "unto", Correction: "not on"}}
+	wantFixes := []api.WordFix{{Given: "unto", Correction: "not on"}}
 	if !slices.Equal(round.Fixes, wantFixes) {
 		t.Errorf("fixes = %v, want %v", round.Fixes, wantFixes)
 	}
