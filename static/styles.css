@@ -1493,6 +1493,150 @@ a {
   margin-top: 1.5rem;
 }
 
+.word-hunt-title {
+  margin: 2rem 0 1.25rem;
+  font-family: var(--pixel-font);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.word-hunt-grid-wrap {
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.word-hunt-grid {
+  --cols: 8;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+  min-width: calc(var(--cols) * 1.55rem);
+  max-width: calc(var(--cols) * 2.7rem);
+  margin: 0 auto;
+  background: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.word-hunt-cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  background: #fffdf6;
+  color: var(--ink);
+  font-family: var(--body-font);
+  font-size: clamp(0.6rem, 1.7vw, 1.05rem);
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.08s ease, color 0.08s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.word-hunt-cell.is-selected {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.word-hunt-cell.is-found {
+  background: #dff0e5;
+  color: var(--green);
+}
+
+.word-hunt-cell.is-found.is-selected {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.word-hunt-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.word-hunt-progress {
+  color: var(--ink);
+  font-family: var(--pixel-font);
+  font-size: 0.55rem;
+}
+
+.word-hunt-legend {
+  font-weight: 700;
+}
+
+.word-hunt-clue-list {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.word-hunt-clue {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.45rem 0.5rem;
+  background: #fffdf6;
+  border: 2px solid transparent;
+  border-left: 4px solid var(--ink);
+}
+
+.word-hunt-clue.is-found {
+  background: #dff0e5;
+  border-color: var(--green);
+}
+
+.word-hunt-clue-number {
+  min-width: 1.1rem;
+  color: var(--red);
+  font-family: var(--pixel-font);
+  font-size: 0.5rem;
+  line-height: 1.8;
+}
+
+.word-hunt-clue-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.word-hunt-clue-text {
+  color: var(--ink);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.word-hunt-clue.is-found .word-hunt-clue-text {
+  color: var(--green);
+}
+
+.word-hunt-clue-meta {
+  color: var(--muted);
+  font-family: var(--pixel-font);
+  font-size: 0.45rem;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+}
+
+.word-hunt-answer {
+  color: var(--green);
+  font-family: var(--pixel-font);
+  font-size: 0.5rem;
+  line-height: 1.6;
+}
+
+.word-hunt-guide-title {
+  margin-top: 1.5rem;
+}
+
 .difficulty-option,
 .pixel-button,
 .word,

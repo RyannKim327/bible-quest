@@ -21,6 +21,7 @@ var games = []game{
 	{"/cap-or-scripture", "04", "Cap or Scripture", "Match lookalike references and catch playful caps.", "27 rounds", "purple"},
 	{"/who-said", "05", "Who Said This Line?", "Read a line and name who said it — or call it out as not in the Bible.", "18 lines", "gold"},
 	{"/crossword", "06", "Crossword", "Fill a Bible-themed grid from across and down clues.", "6 puzzles", "green"},
+	{"/word-hunt", "07", "Word Hunt", "Find Bible names and words hidden in a grid of letters.", "3 grids", "blue"},
 }
 
 func Games() string {
@@ -59,7 +60,7 @@ func Games() string {
 				Class: "section-heading",
 				Children: []any{
 					elements.Span(constellation.WebComponent{Class: "eyebrow", Text: "ENTER THE ARENA"}),
-					elements.H2(constellation.WebComponent{Class: "section-title", Text: "Six ways to play"}),
+					elements.H2(constellation.WebComponent{Class: "section-title", Text: "Seven ways to play"}),
 					elements.P(constellation.WebComponent{
 						Class: "section-lead",
 						Text:  "Every game has easy, medium, and hard levels. Choose your path and see how much Scripture you can recall.",

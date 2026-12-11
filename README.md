@@ -1,7 +1,7 @@
 # Bible Quest
 
 Bible Quest is a small Go web app for a pixel-style Bible adventure site.
-It includes a landing page and six games with difficulty levels:
+It includes a landing page and seven games with difficulty levels:
 
 - **Bible Quiz** — answer a multiple-choice question.
 - **One Word** — identify the Bible character or book behind a single word.
@@ -9,6 +9,7 @@ It includes a landing page and six games with difficulty levels:
 - **Cap or Scripture** — match a passage to its Bible reference, or flag it as a non-biblical cap.
 - **Who Said This Line?** — name the speaker of a Bible line, or spot a line that isn't in Scripture.
 - **Crossword** — fill a Bible-themed grid from across and down clues.
+- **Word Hunt** — find Bible names and words hidden in a grid of letters.
 
 It is built on [Constellation](https://github.com/RyannKim327/constellation), a Go framework for web applications.
 The framework code is included under `lib/`, and the app has no third-party Go module dependencies.
@@ -17,7 +18,7 @@ Tailwind CSS is loaded from a CDN at runtime by the page template.
 
 ## Features
 
-- Server-rendered landing page with links to all six games
+- Server-rendered landing page with links to all seven games
 - Three difficulty levels shared by every game: easy, medium, and hard
 - A randomized Bible character guide in every game whose side notes point back to the verse
 - Bible Quiz with four randomly ordered choices, answer review, and the Bible reference after each question
@@ -29,6 +30,8 @@ Tailwind CSS is loaded from a CDN at runtime by the page template.
 - Who Said This Line? with famous quotes, confusing lookalikes, and a "No one in the Bible said this" choice
 - Six crossword puzzles, two per difficulty, sized 9x9, 11x11, and 15x15, with across and down clues, keyboard navigation, per-square checking, and a reveal option
 - Multi-word crossword answers use `_` to mark the space between words
+- Word Hunt grids sized by difficulty (8x8, 10x10, and 12x12) with hidden Bible names and words, clue lengths, drag-to-select checking, a found-words counter, and a reveal option
+- Word Hunt words can be hidden forward or backward; selections are accepted in either direction and progress shows as `found / total` (for example, `2 / 10 found`)
 - Scripture text sourced from BibleGateway: [NIV](https://www.biblegateway.com/passage/?search=John+3%3A16%3BGenesis+1%3A1%3BPsalm+23%3A1%3BProverbs+3%3A5%3BLuke+6%3A31%3BPhilippians+4%3A13%3BRomans+8%3A28%3BJoshua+1%3A8%3B1+John+4%3A8&version=NIV), [NLT](https://www.biblegateway.com/passage/?search=John+3%3A16%3BGenesis+1%3A1%3BPsalm+23%3A1%3BProverbs+3%3A5%3BLuke+6%3A31%3BPhilippians+4%3A13%3BRomans+8%3A28%3BJoshua+1%3A8%3B1+John+4%3A8&version=NLT), [KJV](https://www.biblegateway.com/passage/?search=John+3%3A16%3BGenesis+1%3A1%3BPsalm+23%3A1%3BProverbs+3%3A5%3BLuke+6%3A31%3BPhilippians+4%3A13%3BRomans+8%3A28%3BJoshua+1%3A8%3B1+John+1%3A1%3B1+John+4%3A8%3BJohn+11%3A35%3B1+Corinthians+13%3A4%3BProverbs+27%3A17%3BPsalm+119%3A105&version=KJV)
 - Shuffled decks that avoid repeating a round back-to-back
 - Multi-word mistake detection and phrase corrections
@@ -94,6 +97,7 @@ go vet ./...
 | `GET` | `/cap-or-scripture` | Cap or Scripture page |
 | `GET` | `/who-said` | Who Said This Line? page |
 | `GET` | `/crossword` | Crossword page |
+| `GET` | `/word-hunt` | Word Hunt page |
 | `GET` | `/api/quiz?difficulty=easy` | Get a quiz question |
 | `POST` | `/api/quiz` | Check a quiz answer |
 | `GET` | `/api/one-word?difficulty=easy` | Get a One Word clue |
@@ -106,6 +110,8 @@ go vet ./...
 | `POST` | `/api/who-said` | Check a Who Said This Line? answer |
 | `GET` | `/api/crossword?difficulty=easy` | Get a crossword grid and clues |
 | `POST` | `/api/crossword` | Check a crossword grid or reveal its solution |
+| `GET` | `/api/word-hunt?difficulty=easy` | Get a word-hunt grid and clues |
+| `POST` | `/api/word-hunt` | Check found words or reveal the answers |
 
 Every GET endpoint accepts `difficulty` values `easy`, `medium`, or `hard` and returns an opaque round `id`. POST endpoints use that ID so the difficulty cannot be forged by the client.
 
@@ -146,6 +152,17 @@ Crossword POST body:
 
 In crossword data, an empty string is a blocked square, `_` marks a space inside a multi-word answer, and a single letter is an editable answer square. The player types letters only; the `_` dividers are shown but not editable.
 
+Word Hunt POST body:
+
+```json
+{
+  "id": "easy/faithful-names",
+  "answers": ["PETER", "NOAH"]
+}
+```
+
+`answers` is the list of words found so far and may be partial. The server checks each answer against the hidden words in either direction (forward or reverse) and returns `correct`, `found`, `total`, and details for the matched words. The GET response includes the letter grid and clues, plus each clue's answer length, but never the hidden answers. Send `{"id": "...", "reveal": true}` to receive every answer and its highlighted cells without scoring the round.
+
 Cap or Scripture POST body:
 
 ```json
@@ -181,10 +198,12 @@ src/lib/one_word.go         One Word clues and answers
 src/lib/cap_or_scripture.go Scripture and cap passages with answer choices
 src/lib/who_said.go        Who Said This Line? quotes and speakers
 src/lib/crossword.go       Crossword grids, answers, and clues
+src/lib/word_hunt.go        Word Hunt grids, hidden words, and clues
 src/web/                    Page endpoints
 src/web/components/         Server-rendered UI components and browser game scripts
 src/web/components/character.go  Shared character guide markup and sprite templates
 src/web/components/crossword.go  Crossword page and browser script
+src/web/components/word_hunt.go  Word Hunt page and browser script
 src/web/components/cap_or_scripture.go  Cap or Scripture page and browser script
 src/test/                   External tests for games and guides
 static/                     Embedded CSS, logo, and favicon

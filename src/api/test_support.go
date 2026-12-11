@@ -1,8 +1,8 @@
 package api
 
 import (
-	constellation "github.com/RyannKim327/constellation"
 	bible_lib "bible-quest/src/lib"
+	constellation "github.com/RyannKim327/constellation"
 )
 
 type Difficulty = bible_lib.Difficulty
@@ -129,5 +129,25 @@ func CrosswordPuzzlesFor(level Difficulty) []CrosswordPuzzleData {
 
 func CrosswordPuzzleByID(id string) (CrosswordPuzzleData, bool) {
 	puzzle, ok := crosswordByID[id]
+	return puzzle, ok
+}
+
+func WordHuntRoundHandler(r *constellation.Request, w constellation.Response) {
+	wordHuntRoundHandler(r, w)
+}
+
+func WordHuntCheckHandler(r *constellation.Request, w constellation.Response) {
+	wordHuntCheckHandler(r, w)
+}
+
+type WordHuntPuzzleData = wordHuntPuzzle
+type WordHuntWordData = wordHuntWord
+
+func WordHuntPuzzlesFor(level Difficulty) []WordHuntPuzzleData {
+	return wordHuntByDifficulty[level]
+}
+
+func WordHuntPuzzleByID(id string) (WordHuntPuzzleData, bool) {
+	puzzle, ok := wordHuntByID[id]
 	return puzzle, ok
 }
