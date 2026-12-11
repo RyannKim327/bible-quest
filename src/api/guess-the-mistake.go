@@ -10,9 +10,9 @@ import (
 	"sync"
 	"unicode"
 
-	constellation "constellation/lib"
-	"constellation/lib/middleware"
-	bible_lib "constellation/src/lib"
+	constellation "github.com/RyannKim327/constellation"
+	"github.com/RyannKim327/constellation/middleware"
+	bible_lib "bible-quest/src/lib"
 )
 
 var GuessTheMistakePassage = constellation.Endpoint{

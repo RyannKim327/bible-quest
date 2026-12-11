@@ -1,13 +1,13 @@
 package test
 
 import (
-	"encoding/base64"
 	"net/http/httptest"
 	"os"
 	"strings"
 	"testing"
 
-	"constellation/lib/middleware"
+	constellation "github.com/RyannKim327/constellation"
+	"github.com/RyannKim327/constellation/middleware"
 )
 
 func TestFaviconIsEmbeddedInPages(t *testing.T) {
@@ -19,9 +19,9 @@ func TestFaviconIsEmbeddedInPages(t *testing.T) {
 		t.Fatal("favicon is not an SVG")
 	}
 
-	middleware.SetFavicon(base64.StdEncoding.EncodeToString(asset))
+	constellation.SetFavicon(asset)
 	recorder := httptest.NewRecorder()
-	middleware.WebPage(recorder, 200, "Bible Quest", "body")
+	middleware.WebPage(recorder, nil, 200, "Bible Quest", "body")
 
 	if !strings.Contains(recorder.Body.String(), `href="data:image/svg+xml;base64,`) {
 		t.Fatal("page has no embedded favicon link")

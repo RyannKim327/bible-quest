@@ -1,8 +1,8 @@
 package web_components
 
 import (
-	constellation "constellation/lib"
-	"constellation/lib/elements"
+	constellation "github.com/RyannKim327/constellation"
+	"github.com/RyannKim327/constellation/elements"
 )
 
 type step struct {

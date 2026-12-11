@@ -1,8 +1,8 @@
 package api
 
 import (
-	constellation "constellation/lib"
-	bible_lib "constellation/src/lib"
+	constellation "github.com/RyannKim327/constellation"
+	bible_lib "bible-quest/src/lib"
 )
 
 type Difficulty = bible_lib.Difficulty

@@ -4,8 +4,8 @@ import (
 	"slices"
 	"testing"
 
-	"constellation/src/api"
-	bible_lib "constellation/src/lib"
+	"bible-quest/src/api"
+	bible_lib "bible-quest/src/lib"
 )
 
 func TestPassageTextsArePresent(t *testing.T) {

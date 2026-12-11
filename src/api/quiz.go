@@ -5,9 +5,9 @@ import (
 	"math/rand/v2"
 	"net/http"
 
-	constellation "constellation/lib"
-	"constellation/lib/middleware"
-	bible_lib "constellation/src/lib"
+	constellation "github.com/RyannKim327/constellation"
+	"github.com/RyannKim327/constellation/middleware"
+	bible_lib "bible-quest/src/lib"
 )
 
 var QuizRound = constellation.Endpoint{

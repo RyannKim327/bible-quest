@@ -1,8 +1,8 @@
 package web
 
 import (
-	constellation "constellation/lib"
-	web_components "constellation/src/web/components"
+	constellation "github.com/RyannKim327/constellation"
+	web_components "bible-quest/src/web/components"
 )
 
 var Quiz = constellation.Endpoint{

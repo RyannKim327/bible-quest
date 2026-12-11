@@ -4,7 +4,7 @@ import (
 	"math/rand/v2"
 	"sync"
 
-	bible_lib "constellation/src/lib"
+	bible_lib "bible-quest/src/lib"
 )
 
 type characterNote struct {

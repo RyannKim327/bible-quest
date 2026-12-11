@@ -3,9 +3,9 @@ package web_components
 import (
 	"strings"
 
-	constellation "constellation/lib"
-	"constellation/lib/elements"
-	bible_lib "constellation/src/lib"
+	constellation "github.com/RyannKim327/constellation"
+	"github.com/RyannKim327/constellation/elements"
+	bible_lib "bible-quest/src/lib"
 )
 
 func characterGuideIntro(prefix string) []any {

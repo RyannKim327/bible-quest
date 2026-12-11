@@ -1,6 +1,6 @@
 package api
 
-import bible_lib "constellation/src/lib"
+import bible_lib "bible-quest/src/lib"
 
 type difficulty = bible_lib.Difficulty
 

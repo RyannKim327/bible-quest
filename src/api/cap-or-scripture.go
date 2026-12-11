@@ -1,13 +1,14 @@
 package api
 
 import (
+	bible_lib "bible-quest/src/lib"
 	"encoding/json"
 	"math/rand/v2"
 	"net/http"
 
-	constellation "constellation/lib"
-	"constellation/lib/middleware"
-	bible_lib "constellation/src/lib"
+	"github.com/RyannKim327/constellation/middleware"
+
+	constellation "github.com/RyannKim327/constellation"
 )
 
 const capAnswer = "Non-scripture"

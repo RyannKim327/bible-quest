@@ -2,13 +2,12 @@ package main
 
 import (
 	"embed"
-	"encoding/base64"
 
-	constellation "constellation/lib"
-	"constellation/lib/middleware"
-	"constellation/lib/status"
-	"constellation/src/api"
-	"constellation/src/web"
+	constellation "github.com/RyannKim327/constellation"
+	"github.com/RyannKim327/constellation/status"
+
+	"bible-quest/src/api"
+	"bible-quest/src/web"
 )
 
 // StaticFS contains the assets under static, embedded at build time.
@@ -27,6 +26,7 @@ func main() {
 	constellation.AddEndpoint(web.Quiz)
 	constellation.AddEndpoint(web.OneWord)
 	constellation.AddEndpoint(web.CapOrScripture)
+	constellation.AddEndpoint(web.WhoSaid)
 	constellation.AddEndpoint(api.GuessTheMistakePassage)
 	constellation.AddEndpoint(api.GuessTheMistakeCheck)
 	constellation.AddEndpoint(api.QuizRound)
@@ -35,6 +35,8 @@ func main() {
 	constellation.AddEndpoint(api.OneWordCheck)
 	constellation.AddEndpoint(api.CapOrScriptureRound)
 	constellation.AddEndpoint(api.CapOrScriptureCheck)
+	constellation.AddEndpoint(api.WhoSaidRound)
+	constellation.AddEndpoint(api.WhoSaidCheck)
 
 	css, err := StaticFS.ReadFile("static/styles.css")
 	if err != nil {
@@ -45,7 +47,6 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	middleware.SetFavicon(base64.StdEncoding.EncodeToString(favicon))
 
-	constellation.StartServer(css)
+	constellation.StartServer(css, favicon)
 }

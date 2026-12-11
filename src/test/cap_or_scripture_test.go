@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	constellation "constellation/lib"
-	"constellation/src/api"
-	bible_lib "constellation/src/lib"
-	web_components "constellation/src/web/components"
+	constellation "github.com/RyannKim327/constellation"
+	"bible-quest/src/api"
+	bible_lib "bible-quest/src/lib"
+	web_components "bible-quest/src/web/components"
 )
 
 type capOrScriptureRoundResponse struct {

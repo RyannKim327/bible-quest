@@ -3,8 +3,8 @@ package web_components
 import (
 	"fmt"
 
-	constellation "constellation/lib"
-	"constellation/lib/elements"
+	constellation "github.com/RyannKim327/constellation"
+	"github.com/RyannKim327/constellation/elements"
 )
 
 const heroBirdScript = `(function () {

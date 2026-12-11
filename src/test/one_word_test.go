@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	constellation "constellation/lib"
-	"constellation/src/api"
-	bible_lib "constellation/src/lib"
+	constellation "github.com/RyannKim327/constellation"
+	"bible-quest/src/api"
+	bible_lib "bible-quest/src/lib"
 )
 
 func TestOneWordData(t *testing.T) {
