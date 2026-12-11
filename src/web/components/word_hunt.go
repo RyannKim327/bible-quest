@@ -440,7 +440,7 @@ const wordHuntScript = `(function () {
         locked = false;
         reveal.disabled = false;
         clearSelectionButton.disabled = false;
-        setFeedback('Read a clue, then drag across its hidden answer (forward or backward).');
+        setFeedback('Read a clue, then drag across its hidden answer. Words run across, down, or diagonally, forward or backward.');
         updateProgress();
       })
       .catch(function () {
@@ -524,7 +524,7 @@ func WordHunt() string {
 								elements.H1(constellation.WebComponent{Class: "section-title", Text: "Hunt the hidden names."}),
 								elements.P(constellation.WebComponent{
 									Class: "section-lead",
-									Text:  "Read each clue, then drag across the letters that spell the answer. Words can be hidden forward or backward. The counter shows how many hidden words you have found out of the total, so you always know how close you are. Larger grids hide more words.",
+									Text:  "Read each clue, then drag across the letters that spell the answer. Words can run across, down, or diagonally, forward or backward. The counter shows how many hidden words you have found out of the total, so you always know how close you are. Larger grids hide more words.",
 								}),
 							},
 						}),
@@ -590,7 +590,7 @@ func WordHunt() string {
 													Class: "word-hunt-status",
 													Children: []any{
 														elements.Span(constellation.WebComponent{Class: "word-hunt-progress", Attributes: map[string]string{"id": "word-hunt-progress"}, Text: "0 / 0 found"}),
-														elements.Span(constellation.WebComponent{Class: "word-hunt-legend", Text: "Drag across letters in a straight line"}),
+														elements.Span(constellation.WebComponent{Class: "word-hunt-legend", Text: "Words run across, down, or diagonally"}),
 													},
 												}),
 												elements.Div(constellation.WebComponent{
@@ -647,7 +647,7 @@ func WordHunt() string {
 													Children: []any{
 														elements.Li(constellation.WebComponent{Text: "Pick a difficulty to begin."}),
 														elements.Li(constellation.WebComponent{Text: "Read a clue and look for its answer hidden in the grid."}),
-														elements.Li(constellation.WebComponent{Text: "Drag across the letters in a straight line, forward or backward, or tap the first and last letter."}),
+														elements.Li(constellation.WebComponent{Text: "Drag across the letters in a straight line. Answers can run across, down, or diagonally, and forward or backward."}),
 														elements.Li(constellation.WebComponent{Text: "Found words stay highlighted and the counter fills in."}),
 														elements.Li(constellation.WebComponent{Text: "Use Reveal answers if you get stuck."}),
 													},

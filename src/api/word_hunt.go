@@ -2,7 +2,9 @@ package api
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
+	"math/rand"
 	"net/http"
 	"strings"
 	"unicode"
@@ -11,6 +13,8 @@ import (
 	constellation "github.com/RyannKim327/constellation"
 	"github.com/RyannKim327/constellation/middleware"
 )
+
+var errWordHuntDuplicate = errors.New("word hunt word appears more than once")
 
 var WordHuntRound = constellation.Endpoint{
 	Path:   "/api/word-hunt",
@@ -90,6 +94,10 @@ func buildWordHunt(definition bible_lib.WordHuntPuzzle) (wordHuntPuzzle, error) 
 		grid[r] = make([]string, cols)
 		for c, cell := range row {
 			cell = strings.ToUpper(strings.TrimSpace(cell))
+			if cell == "" {
+				grid[r][c] = " "
+				continue
+			}
 			runes := []rune(cell)
 			if len(runes) != 1 || !unicode.IsLetter(runes[0]) {
 				return wordHuntPuzzle{}, fmt.Errorf("cell %d,%d is %q; want one letter", r, c, cell)
@@ -126,6 +134,14 @@ func buildWordHunt(definition bible_lib.WordHuntPuzzle) (wordHuntPuzzle, error) 
 			Length:    len([]rune(answer)),
 			Cells:     cells,
 		})
+	}
+
+	for r := range grid {
+		for c := range grid[r] {
+			if grid[r][c] == " " {
+				grid[r][c] = string(rune('A' + rand.Intn(26)))
+			}
+		}
 	}
 
 	return wordHuntPuzzle{

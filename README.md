@@ -31,7 +31,7 @@ Tailwind CSS is loaded from a CDN at runtime by the page template.
 - Six crossword puzzles, two per difficulty, sized 9x9, 11x11, and 15x15, with across and down clues, keyboard navigation, per-square checking, and a reveal option
 - Multi-word crossword answers use `_` to mark the space between words
 - Word Hunt grids sized by difficulty (8x8, 10x10, and 12x12) with hidden Bible names and words, clue lengths, drag-to-select checking, a found-words counter, and a reveal option
-- Word Hunt words can be hidden forward or backward; selections are accepted in either direction and progress shows as `found / total` (for example, `2 / 10 found`)
+- Word Hunt words can run across, down, or diagonally, and can be hidden forward or backward; selections are accepted in either direction and progress shows as `found / total` (for example, `2 / 10 found`)
 - Scripture text sourced from BibleGateway: [NIV](https://www.biblegateway.com/passage/?search=John+3%3A16%3BGenesis+1%3A1%3BPsalm+23%3A1%3BProverbs+3%3A5%3BLuke+6%3A31%3BPhilippians+4%3A13%3BRomans+8%3A28%3BJoshua+1%3A8%3B1+John+4%3A8&version=NIV), [NLT](https://www.biblegateway.com/passage/?search=John+3%3A16%3BGenesis+1%3A1%3BPsalm+23%3A1%3BProverbs+3%3A5%3BLuke+6%3A31%3BPhilippians+4%3A13%3BRomans+8%3A28%3BJoshua+1%3A8%3B1+John+4%3A8&version=NLT), [KJV](https://www.biblegateway.com/passage/?search=John+3%3A16%3BGenesis+1%3A1%3BPsalm+23%3A1%3BProverbs+3%3A5%3BLuke+6%3A31%3BPhilippians+4%3A13%3BRomans+8%3A28%3BJoshua+1%3A8%3B1+John+1%3A1%3B1+John+4%3A8%3BJohn+11%3A35%3B1+Corinthians+13%3A4%3BProverbs+27%3A17%3BPsalm+119%3A105&version=KJV)
 - Shuffled decks that avoid repeating a round back-to-back
 - Multi-word mistake detection and phrase corrections

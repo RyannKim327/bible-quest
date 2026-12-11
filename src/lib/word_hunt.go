@@ -18,8 +18,9 @@ type WordHuntWord struct {
 }
 
 // WordHuntPuzzle describes one word-search round. Grid cells are single
-// uppercase letters. Some letter sequences spell the answers; the rest are
-// filler letters.
+// uppercase letters, or a space for a cell that does not belong to an answer.
+// Blank cells are filled with random letters when the puzzle is built. Answers
+// run across, down, or diagonally, and may appear forward or backward.
 type WordHuntPuzzle struct {
 	ID         string
 	Difficulty Difficulty
@@ -36,14 +37,14 @@ var WordHuntPuzzles = []WordHuntPuzzle{
 		Size:       WordHuntSize[Easy],
 		Title:      "Faithful Names",
 		Grid: [][]string{
-			{"C", "R", "O", "S", "S", "A", "M", "E"},
-			{"H", "E", "D", "E", "N", "O", "R", "A"},
-			{"U", "D", "A", "V", "I", "D", "K", "S"},
-			{"R", "A", "V", "B", "N", "O", "T", "H"},
-			{"C", "H", "A", "O", "N", "P", "E", "I"},
-			{"H", "O", "I", "L", "M", "A", "W", "N"},
-			{"G", "E", "L", "R", "E", "T", "E", "P"},
-			{"S", "T", "O", "N", "E", "B", "R", "Y"},
+			{" ", " ", " ", " ", "H", " ", " ", " "},
+			{" ", " ", " ", " ", "A", " ", " ", " "},
+			{" ", " ", "C", "R", "O", "S", "S", " "},
+			{" ", " ", " ", " ", "N", " ", " ", " "},
+			{" ", "N", " ", " ", " ", " ", " ", " "},
+			{"R", "E", "T", "E", "P", " ", " ", " "},
+			{" ", "D", "A", "V", "I", "D", " ", " "},
+			{" ", "E", " ", " ", " ", " ", " ", " "},
 		},
 		Words: []WordHuntWord{
 			{Answer: "PETER", Clue: "Walked on water toward Jesus.", Reference: "Matthew 14:29"},
@@ -59,16 +60,16 @@ var WordHuntPuzzles = []WordHuntPuzzle{
 		Size:       WordHuntSize[Medium],
 		Title:      "Books and Signs",
 		Grid: [][]string{
-			{"G", "E", "N", "E", "S", "I", "S", "M", "A", "P"},
-			{"R", "A", "B", "R", "A", "H", "A", "M", "R", "S"},
-			{"A", "L", "T", "A", "R", "K", "T", "O", "K", "A"},
-			{"C", "H", "U", "R", "C", "H", "B", "S", "E", "L"},
-			{"E", "X", "O", "D", "U", "S", "N", "E", "D", "M"},
-			{"J", "O", "R", "D", "A", "N", "A", "S", "O", "S"},
-			{"B", "A", "P", "T", "I", "S", "M", "Q", "V", "T"},
-			{"C", "O", "V", "E", "N", "A", "N", "T", "E", "O"},
-			{"L", "A", "M", "B", "R", "U", "T", "H", "J", "N"},
-			{"Z", "I", "O", "N", "P", "R", "A", "Y", "E", "E"},
+			{" ", "G", "E", "N", "E", "S", "I", "S", " ", " "},
+			{" ", " ", " ", " ", " ", " ", " ", " ", " ", "C"},
+			{" ", "B", " ", " ", " ", " ", " ", " ", "O", " "},
+			{"S", "A", "A", " ", " ", " ", " ", "V", "A", " "},
+			{" ", "U", "L", "P", " ", " ", "E", " ", "B", "N"},
+			{" ", " ", "D", "T", "T", "N", " ", " ", "R", "A"},
+			{" ", " ", " ", "O", "A", "I", " ", " ", "A", "D"},
+			{" ", " ", " ", "N", "X", "R", "S", " ", "H", "R"},
+			{" ", " ", "T", " ", " ", "E", " ", "M", "A", "O"},
+			{" ", " ", " ", " ", " ", " ", " ", " ", "M", "J"},
 		},
 		Words: []WordHuntWord{
 			{Answer: "GENESIS", Clue: "The first book of the Bible.", Reference: "Genesis 1:1"},
@@ -86,18 +87,18 @@ var WordHuntPuzzles = []WordHuntPuzzle{
 		Size:       WordHuntSize[Hard],
 		Title:      "Kingdom Signs",
 		Grid: [][]string{
+			{"H", "G", " ", "M", " ", " ", " ", " ", "E", " ", "T", " "},
+			{"T", " ", "E", " ", "E", " ", " ", "L", " ", "A", " ", "C"},
+			{"E", "E", " ", "T", " ", "S", "T", " ", "B", " ", " ", "O"},
+			{"R", " ", "M", " ", "H", "S", "S", "E", " ", " ", " ", "M"},
+			{"A", "G", " ", "M", "O", "S", "R", "I", " ", " ", " ", "M"},
+			{"Z", "A", " ", "P", "A", "N", "E", " ", "A", " ", " ", "A"},
+			{"A", "L", "A", " ", "A", "U", " ", "M", " ", "H", " ", "N"},
+			{"N", "I", " ", "C", " ", " ", "S", " ", "A", " ", " ", "D"},
+			{" ", "L", "L", " ", " ", " ", " ", " ", " ", "N", " ", "M"},
+			{" ", "E", " ", " ", " ", " ", " ", " ", " ", " ", "E", "E"},
 			{"R", "E", "S", "U", "R", "R", "E", "C", "T", "I", "O", "N"},
-			{"E", "M", "M", "A", "U", "S", "T", "O", "N", "E", "L", "A"},
-			{"V", "P", "R", "O", "P", "H", "E", "T", "A", "M", "I", "Z"},
-			{"E", "C", "O", "M", "M", "A", "N", "D", "M", "E", "N", "T"},
-			{"L", "G", "E", "T", "H", "S", "E", "M", "A", "N", "E", "A"},
-			{"A", "A", "P", "O", "S", "T", "L", "E", "S", "H", "I", "R"},
-			{"T", "L", "T", "A", "B", "E", "R", "N", "A", "C", "L", "E"},
-			{"I", "I", "S", "A", "I", "A", "H", "B", "E", "T", "H", "T"},
-			{"N", "A", "Z", "A", "R", "E", "T", "H", "C", "R", "U", "X"},
-			{"N", "E", "P", "H", "A", "R", "A", "O", "H", "K", "P", "M"},
-			{"M", "E", "S", "S", "I", "A", "H", "O", "P", "E", "E", "S"},
-			{"J", "E", "R", "U", "S", "A", "L", "E", "M", "F", "A", "D"},
+			{"T", "E", "H", "P", "O", "R", "P", " ", " ", " ", " ", "T"},
 		},
 		Words: []WordHuntWord{
 			{Answer: "RESURRECTION", Clue: "Christ rose on the third day.", Reference: "Matthew 28:6"},
@@ -108,8 +109,8 @@ var WordHuntPuzzles = []WordHuntPuzzle{
 			{Answer: "APOSTLE", Clue: "One of the twelve sent by Jesus.", Reference: "Mark 3:14"},
 			{Answer: "TABERNACLE", Clue: "The tent where God's presence dwelt in the wilderness.", Reference: "Exodus 25:8"},
 			{Answer: "MESSIAH", Clue: "The promised Anointed One.", Reference: "John 1:41"},
-			{Answer: "JERUSALEM", Clue: "The holy city of David.", Reference: "2 Samuel 5:7"},
 			{Answer: "NAZARETH", Clue: "The hometown of Jesus.", Reference: "Luke 1:26"},
+			{Answer: "GALILEE", Clue: "Region where Jesus began much of His ministry.", Reference: "Matthew 4:23"},
 		},
 	},
 }

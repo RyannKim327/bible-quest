@@ -1,3 +1,4 @@
+@import("tailwindcss");
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap");
 
 @theme {
@@ -1534,7 +1535,9 @@ a {
   font-weight: 800;
   line-height: 1;
   cursor: pointer;
-  transition: background 0.08s ease, color 0.08s ease;
+  transition:
+    background 0.08s ease,
+    color 0.08s ease;
   -webkit-tap-highlight-color: transparent;
 }
 

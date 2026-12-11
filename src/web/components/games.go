@@ -21,7 +21,7 @@ var games = []game{
 	{"/cap-or-scripture", "04", "Cap or Scripture", "Match lookalike references and catch playful caps.", "27 rounds", "purple"},
 	{"/who-said", "05", "Who Said This Line?", "Read a line and name who said it — or call it out as not in the Bible.", "18 lines", "gold"},
 	{"/crossword", "06", "Crossword", "Fill a Bible-themed grid from across and down clues.", "6 puzzles", "green"},
-	{"/word-hunt", "07", "Word Hunt", "Find Bible names and words hidden in a grid of letters.", "3 grids", "blue"},
+	{"/word-hunt", "07", "Word Hunt", "Find Bible names and words hidden across, down, and diagonally.", "3 grids", "blue"},
 }
 
 func Games() string {

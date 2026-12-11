@@ -170,6 +170,35 @@ func postWordHunt(t *testing.T, payload any) (int, map[string]any) {
 	return recorder.Code, result
 }
 
+func TestWordHuntUsesVerticalAndDiagonalPlacements(t *testing.T) {
+	for _, level := range api.Difficulties {
+		for _, puzzle := range api.WordHuntPuzzlesFor(level) {
+			vertical := false
+			diagonal := false
+			for _, word := range puzzle.Words {
+				if len(word.Cells) < 2 {
+					continue
+				}
+				rowStep := word.Cells[1][0] - word.Cells[0][0]
+				colStep := word.Cells[1][1] - word.Cells[0][1]
+				if rowStep != 0 && colStep != 0 {
+					diagonal = true
+					continue
+				}
+				if rowStep != 0 {
+					vertical = true
+				}
+			}
+			if !vertical {
+				t.Errorf("%s: no answer is hidden vertically", puzzle.ID)
+			}
+			if !diagonal {
+				t.Errorf("%s: no answer is hidden diagonally", puzzle.ID)
+			}
+		}
+	}
+}
+
 func TestWordHuntRoundAndCheck(t *testing.T) {
 	for _, level := range api.Difficulties {
 		code, fields, round := fetchWordHuntRound(t, level)
