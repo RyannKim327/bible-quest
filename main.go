@@ -27,6 +27,7 @@ func main() {
 	constellation.AddEndpoint(web.OneWord)
 	constellation.AddEndpoint(web.CapOrScripture)
 	constellation.AddEndpoint(web.WhoSaid)
+	constellation.AddEndpoint(web.Crossword)
 	constellation.AddEndpoint(api.GuessTheMistakePassage)
 	constellation.AddEndpoint(api.GuessTheMistakeCheck)
 	constellation.AddEndpoint(api.QuizRound)
@@ -37,6 +38,8 @@ func main() {
 	constellation.AddEndpoint(api.CapOrScriptureCheck)
 	constellation.AddEndpoint(api.WhoSaidRound)
 	constellation.AddEndpoint(api.WhoSaidCheck)
+	constellation.AddEndpoint(api.CrosswordRound)
+	constellation.AddEndpoint(api.CrosswordCheck)
 
 	css, err := StaticFS.ReadFile("static/styles.css")
 	if err != nil {

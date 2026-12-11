@@ -111,3 +111,23 @@ func CapOrScriptureRoundByID(id string) (CapOrScriptureRoundData, bool) {
 	round, ok := capOrScriptureByID[id]
 	return round, ok
 }
+
+func CrosswordRoundHandler(r *constellation.Request, w constellation.Response) {
+	crosswordRoundHandler(r, w)
+}
+
+func CrosswordCheckHandler(r *constellation.Request, w constellation.Response) {
+	crosswordCheckHandler(r, w)
+}
+
+type CrosswordPuzzleData = crosswordPuzzle
+type CrosswordRunData = crosswordRun
+
+func CrosswordPuzzlesFor(level Difficulty) []CrosswordPuzzleData {
+	return crosswordByDifficulty[level]
+}
+
+func CrosswordPuzzleByID(id string) (CrosswordPuzzleData, bool) {
+	puzzle, ok := crosswordByID[id]
+	return puzzle, ok
+}
